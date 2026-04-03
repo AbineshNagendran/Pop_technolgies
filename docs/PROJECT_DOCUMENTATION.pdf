@@ -1,0 +1,1380 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1891 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(SMART LOCKER BACKEND DOCUMENTATION) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(1. PROJECT OVERVIEW) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(This project is a Django REST Framework backend for a smart locker reservation system. ) Tj
+0 -15 Td
+(It provides:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- user registration and login with JWT authentication) Tj
+0 -15 Td
+(- role-based access control for admin and normal users) Tj
+0 -15 Td
+(- locker management) Tj
+0 -15 Td
+(- reservation creation, listing, viewing, and release) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(The codebase is organized as a Django project named `Main` with feature apps under ) Tj
+0 -15 Td
+(`apps/`.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(2. TECHNOLOGY STACK) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- Python) Tj
+0 -15 Td
+(- Django) Tj
+0 -15 Td
+(- Django REST Framework) Tj
+0 -15 Td
+(- Simple JWT) Tj
+0 -15 Td
+(- MySQL) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(3. HIGH-LEVEL ARCHITECTURE) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Main modules:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `Main/`) Tj
+0 -15 Td
+(  - global project settings and root URL configuration) Tj
+0 -15 Td
+(- `apps/authentication/`) Tj
+0 -15 Td
+(  - registration, login, and token refresh endpoints) Tj
+0 -15 Td
+(- `apps/user/`) Tj
+0 -15 Td
+(  - custom user model and current-user endpoint) Tj
+0 -15 Td
+(- `apps/locker/`) Tj
+0 -15 Td
+(  - locker model, serializer, and management endpoints) Tj
+0 -15 Td
+(- `apps/reservations/`) Tj
+0 -15 Td
+(  - reservation model, serializer, and reservation endpoints) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Request flow:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(1. Client sends credentials to the authentication endpoints.) Tj
+0 -15 Td
+(2. Server returns JWT access and refresh tokens.) Tj
+0 -15 Td
+(3. Client sends `Authorization: Bearer <token>` for protected endpoints.) Tj
+0 -15 Td
+(4. Permissions are enforced based on authentication state and user role.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 1404 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+(4. PROJECT STRUCTURE) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(    backend/) Tj
+0 -15 Td
+(    |-- manage.py) Tj
+0 -15 Td
+(    |-- Main/) Tj
+0 -15 Td
+(    |   |-- settings.py) Tj
+0 -15 Td
+(    |   |-- urls.py) Tj
+0 -15 Td
+(    |   |-- asgi.py) Tj
+0 -15 Td
+(    |   `-- wsgi.py) Tj
+0 -15 Td
+(    |-- apps/) Tj
+0 -15 Td
+(    |   |-- authentication/) Tj
+0 -15 Td
+(    |   |-- user/) Tj
+0 -15 Td
+(    |   |-- locker/) Tj
+0 -15 Td
+(    |   `-- reservations/) Tj
+0 -15 Td
+(    `-- .env) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5. CONFIGURATION) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5.1 INSTALLED APPS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Core installed apps include:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `django.contrib.*`) Tj
+0 -15 Td
+(- `rest_framework`) Tj
+0 -15 Td
+(- `apps.authentication`) Tj
+0 -15 Td
+(- `apps.user`) Tj
+0 -15 Td
+(- `apps.reservations`) Tj
+0 -15 Td
+(- `apps.locker`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5.2 DATABASE) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(The project is configured to use MySQL with database name:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `smart_locker_key_2`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Connection variables are also present in `.env`, but `Main/settings.py` currently ) Tj
+0 -15 Td
+(defines the database connection directly in code.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5.3 AUTHENTICATION) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Length 1430 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(The backend uses JWT authentication via `rest_framework_simplejwt`.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(JWT settings currently configured:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- access token lifetime: 1 day) Tj
+0 -15 Td
+(- refresh token lifetime: 5 days) Tj
+0 -15 Td
+(- header type: `Bearer`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5.4 CUSTOM USER MODEL) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(The project uses:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `AUTH_USER_MODEL = 'user.User'`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(This means migrations and authentication are built around the custom `User` model in ) Tj
+0 -15 Td
+(`apps/user/models.py`.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(6. DATA MODEL) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(6.1 USER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Model: `apps.user.models.User`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Important fields:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- inherited Django `AbstractUser` fields such as `username` and `password`) Tj
+0 -15 Td
+(- `role`: either `admin` or `user`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Default role:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `user`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(6.2 ADMIN) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Model: `apps.user.models.Admin`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- optional one-to-one admin profile linked to `User`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Important fields:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `user`) Tj
+0 -15 Td
+(- `name`) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 1261 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(- `created_at`) Tj
+0 -15 Td
+(- `updated_at`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(6.3 LOCKER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Model: `apps.locker.models.Locker`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Fields:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `locker_number`) Tj
+0 -15 Td
+(- `location`) Tj
+0 -15 Td
+(- `capacity`) Tj
+0 -15 Td
+(- `price_per_day`) Tj
+0 -15 Td
+(- `status`) Tj
+0 -15 Td
+(- `created_at`) Tj
+0 -15 Td
+(- `updated_at`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Possible `status` values:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `available`) Tj
+0 -15 Td
+(- `reserved`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(6.4 RESERVATION) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Model: `apps.reservations.models.Reservation`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Fields:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `user`) Tj
+0 -15 Td
+(- `locker`) Tj
+0 -15 Td
+(- `start_date`) Tj
+0 -15 Td
+(- `end_date`) Tj
+0 -15 Td
+(- `created_at`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Business meaning:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- each reservation links one user to one locker for a date range) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(7. PERMISSIONS AND ROLES) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Custom permissions are defined in `apps/user/permissions.py`.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(7.1 ADMIN) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 1300 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(Admins can:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- create lockers) Tj
+0 -15 Td
+(- update lockers) Tj
+0 -15 Td
+(- delete lockers) Tj
+0 -15 Td
+(- view all reservations) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(7.2 NORMAL USER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Normal users can:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- register and log in) Tj
+0 -15 Td
+(- fetch their own profile) Tj
+0 -15 Td
+(- list lockers after authentication) Tj
+0 -15 Td
+(- create reservations) Tj
+0 -15 Td
+(- view only their own reservations) Tj
+0 -15 Td
+(- release their own reservations) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(8. API BASE ROUTES) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Root routing is defined in `Main/urls.py`.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Base prefixes:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `/api/auth/`) Tj
+0 -15 Td
+(- `/api/user/`) Tj
+0 -15 Td
+(- `/api/reservations/`) Tj
+0 -15 Td
+(- `/api/lockers/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(9. API ENDPOINTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(9.1 AUTHENTICATION ENDPOINTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Base path: `/api/auth/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`POST /API/AUTH/REGISTER/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- create a new user account) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Request body:) Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 1255 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+(    {) Tj
+0 -15 Td
+(      "username": "john",) Tj
+0 -15 Td
+(      "password": "secret123") Tj
+0 -15 Td
+(    }) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Response:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `201 Created` on success) Tj
+0 -15 Td
+(- returns username, role, refresh token, and access token) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`POST /API/AUTH/LOGIN/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- authenticate an existing user) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Request body:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(    {) Tj
+0 -15 Td
+(      "username": "john",) Tj
+0 -15 Td
+(      "password": "secret123") Tj
+0 -15 Td
+(    }) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Response:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `200 OK` on success) Tj
+0 -15 Td
+(- returns refresh token, access token, and role) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`POST /API/AUTH/REFRESH/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- issue a new access token using a valid refresh token) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(9.2 USER ENDPOINTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Base path: `/api/user/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`GET /API/USER/ME/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 1270 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- return details for the authenticated user) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Response fields:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `id`) Tj
+0 -15 Td
+(- `username`) Tj
+0 -15 Td
+(- `role`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(9.3 LOCKER ENDPOINTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Base path: `/api/lockers/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Important note:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- the routed viewset requires authentication even for listing and retrieving lockers) Tj
+0 -15 Td
+(- create, update, patch, and delete operations additionally require admin role) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`GET /API/LOCKERS/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- list all lockers) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Response:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- wrapped in `{ "message": "...", "data": [...] }`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`POST /API/LOCKERS/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- create a new locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Length 1243 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(- authenticated admin required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Example request:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(    {) Tj
+0 -15 Td
+(      "locker_number": "L-101",) Tj
+0 -15 Td
+(      "location": "First Floor",) Tj
+0 -15 Td
+(      "capacity": 2,) Tj
+0 -15 Td
+(      "price_per_day": "150.00") Tj
+0 -15 Td
+(    }) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Validation rules:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `capacity` must be greater than 0) Tj
+0 -15 Td
+(- `price_per_day` must be greater than 0) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`GET /API/LOCKERS/<ID>/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- fetch one locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`PUT /API/LOCKERS/<ID>/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- update a locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- authenticated admin required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`PATCH /API/LOCKERS/<ID>/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- partially update a locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Length 1330 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+(- authenticated admin required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`DELETE /API/LOCKERS/<ID>/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- delete a locker if it has no reservations) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- authenticated admin required) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Protection rule:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- deletion is blocked when at least one reservation exists for the locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(9.4 RESERVATION ENDPOINTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Base path: `/api/reservations/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Authentication:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- required for all reservation endpoints) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`GET /API/RESERVATIONS/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- list reservations) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Behavior:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- admin receives all reservations) Tj
+0 -15 Td
+(- normal user receives only their own reservations) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`POST /API/RESERVATIONS/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- create a reservation for the authenticated user) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Example request:) Tj
+0 -15 Td
+() Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Length 1461 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+(    {) Tj
+0 -15 Td
+(      "locker": 1,) Tj
+0 -15 Td
+(      "start_date": "2026-04-10",) Tj
+0 -15 Td
+(      "end_date": "2026-04-12") Tj
+0 -15 Td
+(    }) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Validation rules:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `end_date` must be after `start_date`) Tj
+0 -15 Td
+(- overlapping reservations for the same locker are rejected) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(On success:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- a reservation is created) Tj
+0 -15 Td
+(- the locker status is updated to `reserved`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`GET /API/RESERVATIONS/<ID>/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- retrieve one reservation) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Behavior:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- admin can access any reservation) Tj
+0 -15 Td
+(- normal user can access only their own reservation because queryset filtering is role-) Tj
+0 -15 Td
+(based) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(`PUT /API/RESERVATIONS/<ID>/RELEASE/`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Purpose:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- release a reservation) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Behavior:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- deletes the reservation) Tj
+0 -15 Td
+(- changes the locker status back to `available` if no other reservations remain for that) Tj
+0 -15 Td
+( locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(10. SERIALIZER RULES) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(10.1 REGISTERSERIALIZER) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Length 1991 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- creates a new user using `create_user`) Tj
+0 -15 Td
+(- forces the default role from the model field) Tj
+0 -15 Td
+(- returns role as read-only) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(10.2 LOGINSERIALIZER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- authenticates with username and password) Tj
+0 -15 Td
+(- raises validation error for invalid credentials) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(10.3 LOCKERSERIALIZER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- exposes all locker model fields) Tj
+0 -15 Td
+(- keeps `id`, `status`, `created_at`, and `updated_at` read-only) Tj
+0 -15 Td
+(- validates positive `capacity`) Tj
+0 -15 Td
+(- validates positive `price_per_day`) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(10.4 RESERVATIONSERIALIZER) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- exposes related locker details such as locker number and location) Tj
+0 -15 Td
+(- computes reservation duration using a `days` field) Tj
+0 -15 Td
+(- rejects invalid date ranges) Tj
+0 -15 Td
+(- rejects overlapping reservations for the same locker) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(11. BUSINESS RULES) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Current business logic implemented in the codebase:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- newly registered users receive the default role `user`) Tj
+0 -15 Td
+(- only admins can manage lockers) Tj
+0 -15 Td
+(- only authenticated users can use locker and reservation APIs) Tj
+0 -15 Td
+(- reservation creation updates locker status to `reserved`) Tj
+0 -15 Td
+(- reservation release may restore locker status to `available`) Tj
+0 -15 Td
+(- overlapping reservation windows are prevented) Tj
+0 -15 Td
+(- lockers with reservations cannot be deleted) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(12. EXAMPLE AUTHENTICATION FLOW) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(1. Register a user with `POST /api/auth/register/`.) Tj
+0 -15 Td
+(2. Log in with `POST /api/auth/login/`.) Tj
+0 -15 Td
+(3. Copy the returned access token.) Tj
+0 -15 Td
+(4. Send protected requests with:) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Length 1924 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(    Authorization: Bearer <access_token>) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(5. Refresh the access token with `POST /api/auth/refresh/` when needed.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(13. DEVELOPMENT SETUP) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Typical local setup:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(1. Create and activate a virtual environment.) Tj
+0 -15 Td
+(2. Install project dependencies.) Tj
+0 -15 Td
+(3. Ensure MySQL is running.) Tj
+0 -15 Td
+(4. Create the `smart_locker_key_2` database.) Tj
+0 -15 Td
+(5. Update credentials if needed.) Tj
+0 -15 Td
+(6. Run migrations.) Tj
+0 -15 Td
+(7. Start the development server.) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Typical commands:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(    python -m venv venv) Tj
+0 -15 Td
+(    venv\\Scripts\\activate) Tj
+0 -15 Td
+(    pip install django djangorestframework djangorestframework-simplejwt mysqlclient) Tj
+0 -15 Td
+(    python manage.py makemigrations) Tj
+0 -15 Td
+(    python manage.py migrate) Tj
+0 -15 Td
+(    python manage.py runserver) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(14. CURRENT GAPS AND RISKS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(Based on the current repository state:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- `SECRET_KEY` and database credentials are hardcoded in `Main/settings.py`) Tj
+0 -15 Td
+(- `.env` exists but is not wired into settings) Tj
+0 -15 Td
+(- test files exist but do not contain real automated tests) Tj
+0 -15 Td
+(- older APIView implementations remain in the repo alongside the active viewsets, which ) Tj
+0 -15 Td
+(can confuse future maintenance) Tj
+0 -15 Td
+(- no requirements file was found in the repository root) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(15. RECOMMENDED IMPROVEMENTS) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- move secrets and database configuration fully to environment variables) Tj
+0 -15 Td
+(- add a `requirements.txt` or `pyproject.toml`) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Length 957 >>
+stream
+BT
+/F1 11 Tf
+50 782 Td
+(- add automated tests for authentication, locker permissions, and reservation overlap ) Tj
+0 -15 Td
+(rules) Tj
+0 -15 Td
+(- remove or clearly label unused legacy view classes) Tj
+0 -15 Td
+(- add API schema generation with Swagger or Redoc for easier client integration) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(16. SUMMARY) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(This backend provides a clean foundation for a smart locker booking system with:) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(- JWT-based authentication) Tj
+0 -15 Td
+(- custom role-aware users) Tj
+0 -15 Td
+(- admin-controlled locker management) Tj
+0 -15 Td
+(- reservation lifecycle handling) Tj
+0 -15 Td
+(- date-overlap validation for bookings) Tj
+0 -15 Td
+() Tj
+0 -15 Td
+(The project is already structured into clear domain apps and can be improved further by ) Tj
+0 -15 Td
+(tightening configuration security, consolidating duplicate code paths, and adding ) Tj
+0 -15 Td
+(automated tests.) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+16 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+17 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+18 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+20 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+21 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+22 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
+endobj
+23 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+24 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
+endobj
+25 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 12 0 R >>
+endobj
+26 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 13 0 R >>
+endobj
+27 0 obj
+<< /Type /Page /Parent 28 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 14 0 R >>
+endobj
+28 0 obj
+<< /Type /Pages /Kids [15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R] /Count 13 >>
+endobj
+29 0 obj
+<< /Type /Catalog /Pages 28 0 R >>
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002022 00000 n 
+0000003478 00000 n 
+0000004960 00000 n 
+0000006273 00000 n 
+0000007625 00000 n 
+0000008932 00000 n 
+0000010254 00000 n 
+0000011549 00000 n 
+0000012932 00000 n 
+0000014446 00000 n 
+0000016490 00000 n 
+0000018467 00000 n 
+0000019476 00000 n 
+0000019604 00000 n 
+0000019732 00000 n 
+0000019860 00000 n 
+0000019988 00000 n 
+0000020116 00000 n 
+0000020244 00000 n 
+0000020372 00000 n 
+0000020500 00000 n 
+0000020629 00000 n 
+0000020758 00000 n 
+0000020887 00000 n 
+0000021016 00000 n 
+0000021145 00000 n 
+0000021289 00000 n 
+trailer
+<< /Size 30 /Root 29 0 R >>
+startxref
+21340
+%%EOF
